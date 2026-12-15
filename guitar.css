@@ -85,6 +85,55 @@ h2 {
   background: linear-gradient(90deg, rgb(214 168 88 / 65%), transparent);
 }
 
+.song-accordion > summary {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.song-accordion[open] > summary {
+  margin-bottom: 16px;
+}
+
+.song-accordion > summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-title {
+  color: #d6a858;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.accordion-icon {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border-right: 2px solid #d6a858;
+  border-bottom: 2px solid #d6a858;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 180ms ease;
+}
+
+.song-accordion[open] > summary .accordion-icon {
+  transform: rotate(225deg) translate(-2px, -1px);
+}
+
+.song-accordion > summary:hover .accordion-title {
+  color: #f0c878;
+}
+
+.song-accordion > summary:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid #e6bd72;
+  outline-offset: 5px;
+}
+
 ul {
   display: grid;
   gap: 12px;
